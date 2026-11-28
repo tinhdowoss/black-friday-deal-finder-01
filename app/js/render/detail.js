@@ -27,6 +27,15 @@ function offerRow(o, p) {
   </tr>`;
 }
 
+/** One line per deals list this product's prices came from, with its update and read times. */
+function sourceLines(p) {
+  const used = new Set(p.offers.map((o) => (o.check === 'k' ? 'tech' : 'list')));
+  return [...used].map((k) => {
+    const s = SOURCES[k];
+    return `<p class="p-src">Source: <a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a>, updated ${utcStamp(s.updated)}, read ${utcStamp(s.read)}.</p>`;
+  }).join('');
+}
+
 export function renderDetail(el, p) {
   if (!p) {
     el.innerHTML = '';
@@ -48,6 +57,6 @@ export function renderDetail(el, p) {
     ${p.cond ? `<p class="p-cond"><b>Condition:</b> ${esc(p.cond)}</p>` : ''}
     <h4>Compare ${p.offers.length} store${p.offers.length > 1 ? 's' : ''}</h4>
     <table class="offers"><tbody>${p.offers.map((o) => offerRow(o, p)).join('')}</tbody></table>
-    <p class="p-src">Source: <a href="${SOURCES.list.url}" target="_blank" rel="noopener">${esc(SOURCES.list.name)}</a>, updated ${utcStamp(SOURCES.list.updated)}, read ${utcStamp(SOURCES.list.read)}.</p>
+    ${sourceLines(p)}
     <a class="buy" href="${esc(p.best.url)}" target="_blank" rel="noopener">Go to ${esc(p.best.store)} · ${money(p.best.now)} ↗</a>`;
 }

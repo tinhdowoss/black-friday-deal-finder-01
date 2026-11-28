@@ -4,8 +4,9 @@ import { utcStamp } from '../format.js';
 import { SOURCES } from '../data/sources.js';
 
 export function renderAudit(el, t) {
-  const from = utcStamp(SOURCES.list.read).replace(' UTC', '');
-  const to = utcStamp(SOURCES.store.read).slice(-9);
+  const reads = Object.values(SOURCES).map((s) => s.read).sort();
+  const from = utcStamp(reads[0]).replace(' UTC', '');
+  const to = utcStamp(reads[reads.length - 1]).slice(-9);
   el.innerHTML = `
     <div class="audit-cell"><b>${t.products}</b> deals</div>
     <div class="audit-cell"><b>${t.offers}</b> prices at <b>${t.stores}</b> stores</div>

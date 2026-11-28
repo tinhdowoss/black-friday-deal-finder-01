@@ -16,6 +16,13 @@ export const SOURCES = {
     updated: '2026-11-28T17:17:00Z',
     read: '2026-11-28T17:20:00Z',
   },
+  tech: {
+    name: 'The Shortcut, Black Friday tech and gaming deals, store by store',
+    short: 'The Shortcut list',
+    url: 'https://www.theshortcut.com/p/black-friday-deals',
+    updated: '2026-11-27T21:19:00Z',
+    read: '2026-11-28T17:35:00Z',
+  },
   store: {
     name: "Store's own product page",
     short: 'store page',
@@ -25,7 +32,7 @@ export const SOURCES = {
 
 // Products the second list also priced, with what it said (used as cross-check evidence).
 export const CROSS_CHECKS = {
-  'airpods-pro-3': '$149 at Amazon, "matches the lowest"',
+  'airpods-pro-3': '$149 at Amazon, "matches the lowest"; The Shortcut also lists $149 at Best Buy, Walmart and Target',
   'macbook-air-m5': '$999 at Amazon',
   'hoka-bondi-9-m': '$140 at Hoka',
   'dewalt-atomic-dcd794': '$99 at The Home Depot, "$50 off"',

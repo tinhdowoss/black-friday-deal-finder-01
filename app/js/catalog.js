@@ -5,8 +5,15 @@ import { ledger } from './data/deals.js';
 import { SOURCES, CROSS_CHECKS } from './data/sources.js';
 import { judgeDeal } from './verdict.js';
 
+/** Which source an offer's price was read from, by its check flag. */
+function sourceOf(check, url) {
+  if (check === 's' || check === 'n') return { at: SOURCES.store.read, label: 'Store page + ' + SOURCES.list.short, url };
+  if (check === 'k') return { at: SOURCES.tech.read, label: SOURCES.tech.short, url: SOURCES.tech.url };
+  return { at: SOURCES.list.read, label: SOURCES.list.short, url: SOURCES.list.url };
+}
+
 function toOffer([store, was, now, url, check = '']) {
-  const onStorePage = check === 's' || check === 'n';
+  const src = sourceOf(check, url);
   return {
     store,
     was,
@@ -15,9 +22,9 @@ function toOffer([store, was, now, url, check = '']) {
     check,
     pct: (was - now) / was,
     saving: was - now,
-    checkedAt: onStorePage ? SOURCES.store.read : SOURCES.list.read,
-    source: onStorePage ? 'Store page + ' + SOURCES.list.short : SOURCES.list.short,
-    sourceUrl: onStorePage ? url : SOURCES.list.url,
+    checkedAt: src.at,
+    source: src.label,
+    sourceUrl: src.url,
   };
 }
 

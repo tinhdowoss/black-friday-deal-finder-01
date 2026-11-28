@@ -4,7 +4,7 @@
 //            match = back to an earlier low                rare = first or rare markdown   '' = no history given
 //   offer    [store, usual, sale, product URL, check]      check: 's' price read on the store's own page,
 //            'f' "from" price (varies by size or colour),  'c' sale applies with a code or in cart,
-//            'n' store page showed no struck-through usual price
+//            'n' store page showed no struck-through usual price, 'k' read from The Shortcut's tech list
 // Prices are US dollars as read. Where the store page and the deals list disagreed, the store page wins.
 
 export const ledger = [
@@ -18,7 +18,7 @@ export const ledger = [
   ['ntc-spruce-tree', 'National Tree Company pre-lit North Valley Spruce tree', 'Home', 'year', 'Best price this season; last tracked sale was 40% off, now up to 48%.', 'Price depends on height', [['Amazon', 120, 93, 'https://www.amazon.com/dp/B00MS7VNXQ', 'f']]],
   ['hoka-bondi-9-m', "Hoka Bondi 9 men's running shoe", 'Shoes', 'year', "Year's best price; a second list also shows $140 at Hoka.", '', [['Hoka', 175, 140, 'https://www.hoka.com/en/us/mens-everyday-running-shoes/bondi-9/1162011.html'], ['REI', 175, 140, 'https://www.rei.com/product/242684/hoka-bondi-9-road-running-shoes-mens']]],
   ['watch-s12', 'Apple Watch Series 12 (42 or 46 mm)', 'Tech', 'atl', 'Third sale since its September launch; new lows, $30 under earlier cuts.', 'Price varies by size and band', [['Amazon', 399, 299, 'https://www.amazon.com/dp/B0HJ9ZXCSD', 'f']]],
-  ['switch2-mkw', "Nintendo Switch 2 + Mario Kart World bundle", 'Gaming', 'rare', 'Rare cut on the bundle: game and 3 months of online at the console-only price.', '', [['Amazon', 550, 499, 'https://www.amazon.com/dp/B0HGHB3V16'], ['Best Buy', 550, 500, 'https://www.bestbuy.com/product/switch-2-mario-kart-world-bundle/J7GSL57WWG/sku/6689812'], ['Target', 550, 500, 'https://www.target.com/p/nintendo-switch-2-mario-kart-world-bundle/-/A-1013129025']]],
+  ['switch2-mkw', "Nintendo Switch 2 + Mario Kart World bundle", 'Gaming', 'rare', 'Rare cut on the bundle: game and 3 months of online at the console-only price.', '', [['Amazon', 550, 499, 'https://www.amazon.com/dp/B0HGHB3V16'], ['Best Buy', 550, 500, 'https://www.bestbuy.com/product/switch-2-mario-kart-world-bundle/J7GSL57WWG/sku/6689812'], ['Target', 550, 500, 'https://www.target.com/p/nintendo-switch-2-mario-kart-world-bundle/-/A-1013129025'], ['Walmart', 549.99, 499, 'https://www.walmart.com/ip/Nintendo-Switch-2-Mario-Kart-World-Bundle/20865751029', 'k']]],
   ['tnf-frost-fall', "The North Face women's Frost Fall hooded jacket", 'Fashion', 'rare', 'First sale since Black Friday 2025.', '', [['The North Face', 280, 224, 'https://www.thenorthface.com/en-us/p/womens/womens-jackets-and-vests/womens-insulated-and-down-299277/womens-frost-fall-hooded-jacket-NF0A8DP0']]],
   ['dewalt-dcd777', 'DeWalt 20V Max DCD777 drill/driver kit', 'Outdoor & Tools', 'year', "Back to the year's low, $26 under October Prime Day.", '', [['Amazon', 179, 99, 'https://www.amazon.com/dp/B0C3TGRLLM'], ['Lowe\'s', 179, 99, 'https://www.lowes.com/pd/DEWALT-20-volt-Max-Brushless-Drill-1-Battery-Included-Charger-Included-and-Soft-Bag-included/5014148635']]],
   ['dewalt-atomic-dcd794', 'DeWalt Atomic 20V DCD794 compact drill/driver kit', 'Outdoor & Tools', '', 'One list prices it at $179 before the cut, a second calls the same $99 "$50 off": the usual price is closer to $149.', '', [['The Home Depot', 179, 99, 'https://www.homedepot.com/pep/DEWALT-Atomic-20V-Lithium-Ion-Cordless-Compact-1-2-in-Drill-Driver-Kit-with-2-0Ah-Battery-and-Charger-DCD794D1/322138372']], 149],
@@ -136,4 +136,14 @@ export const ledger = [
   ['litter-robot-5-pro', 'Whisker Litter-Robot 5 Pro', 'Pets & Hobbies', 'atl', 'One of its first sales; a new low.', '', [['Amazon', 999, 849, 'https://www.amazon.com/dp/B0HN8C8TFM']]],
   ['gunner-g1', 'Gunner G1 kennel, gunmetal', 'Pets & Hobbies', '', 'Store page: $450, was $550.', '', [['Gunner', 550, 450, 'https://gunner.com/products/g1-kennel-gunmetal', 's']]],
   ['ruffwear-front-range', 'Ruffwear Front Range dog harness', 'Pets & Hobbies', '', '25% off.', '', [['Amazon', 60, 45, 'https://www.amazon.com/dp/B0CLB5LW6L']]],
+  // Tech and gaming, read from The Shortcut's store-by-store list (prices it checked Friday 27 Nov afternoon).
+  ['hisense-98-qd5', 'Hisense 98-inch QD5 QLED 4K TV (2026)', 'TV & Cameras', '', 'Best Buy doorbuster. The $2,499.99 is the list price; no street-price history was cited.', 'Doorbuster: most end Sat 28 Nov', [['Best Buy', 2499.99, 799.99, 'https://www.bestbuy.com/site/6685580.p?skuId=6685580', 'k']]],
+  ['lg-65-c6', 'LG 65-inch C6 OLED evo TV', 'TV & Cameras', '', 'Best Buy doorbuster, $1,300 under list; no earlier low was cited.', 'Doorbuster: most end Sat 28 Nov', [['Best Buy', 2699.99, 1399.99, 'https://www.bestbuy.com/site/6673112.p?skuId=6673112', 'k']]],
+  ['onn-43-1080p', 'onn. 43-inch 1080p Roku smart TV', 'TV & Cameras', '', 'Half off at Walmart.', 'Walmart sale ends Sun 29 Nov', [['Walmart', 178, 89, 'https://www.walmart.com/ip/20232568012', 'k']]],
+  ['iphone-air-256', 'Apple iPhone Air 256GB, unlocked', 'Tech', '', '$300 off at Best Buy.', 'Doorbuster: most end Sat 28 Nov', [['Best Buy', 1099, 799, 'https://www.bestbuy.com/product/apple-iphone-air-256gb-unlocked-space-black/JJGCQLRKC2', 'k']]],
+  ['galaxy-s26-ultra', 'Samsung Galaxy S26 Ultra 256GB', 'Tech', '', '$450 off at Amazon through Cyber Monday.', 'Amazon sale runs to Mon 30 Nov', [['Amazon', 1399.99, 949.99, 'https://www.amazon.com/dp/B0G4SX6C1G', 'k']]],
+  ['fire-tv-stick-4k', 'Amazon Fire TV Stick 4K', 'TV & Cameras', '', 'Two-thirds off the device\'s list price.', '', [['Amazon', 59.99, 19.99, 'https://www.amazon.com/dp/B0G4XRP464', 'k']]],
+  ['sony-xm5', 'Sony WH-1000XM5 headphones', 'Audio', '', 'Best Buy doorbuster against a $398 list price.', 'Doorbuster: most end Sat 28 Nov', [['Best Buy', 398, 169.99, 'https://www.bestbuy.com/site/6505727.p?skuId=6505727', 'k']]],
+  ['quest-3s-128', 'Meta Quest 3S 128GB', 'Gaming', '', '$53 off at Walmart.', 'Walmart sale ends Sun 29 Nov', [['Walmart', 349.99, 297, 'https://www.walmart.com/ip/17134772732', 'k']]],
+  ['dualsense', 'Sony PS5 DualSense controller', 'Gaming', '', '$21 off; Target was listed at $54.99 too.', 'Walmart sale ends Sun 29 Nov', [['Walmart', 74.99, 54, 'https://www.walmart.com/ip/18248000428', 'k']]],
 ];

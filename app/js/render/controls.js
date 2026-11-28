@@ -5,14 +5,13 @@ import { DISCOUNT_STEPS, SORTS } from '../filters.js';
 import { VERDICTS } from '../verdict.js';
 
 function options(all, counts, chosen, anyLabel) {
-  const total = Object.values(counts).reduce((a, b) => a + b, 0);
   return `<option value="">${anyLabel}</option>` + all
     .map((v) => `<option value="${esc(v)}"${v === chosen ? ' selected' : ''}>${esc(v)} (${counts[v] || 0})</option>`)
-    .join('') + (total ? '' : '');
+    .join('');
 }
 
 /** Draws the controls once; later calls only refresh counts and selections. */
-export function renderControls(el, state, facets, lists, total) {
+export function renderControls(el, state, facets, lists) {
   if (!el.firstChild) {
     el.innerHTML = `
       <label class="search"><span class="sr">Search deals</span>
@@ -31,7 +30,8 @@ export function renderControls(el, state, facets, lists, total) {
   el.querySelector('#sort').value = state.sort;
   el.querySelector('#mins').innerHTML = DISCOUNT_STEPS.map((step) =>
     `<button data-min="${step}" class="chip${state.min === step ? ' on' : ''}">${step ? step + '%+ off' : 'Any discount'} <em>${facets.mins[step] || 0}</em></button>`).join('');
-  el.querySelector('#verdicts').innerHTML = `<button data-verdict="" class="chip${state.verdict ? '' : ' on'}">All verdicts <em>${total}</em></button>` +
+  const allVerdicts = Object.values(facets.verdicts).reduce((a, b) => a + b, 0);
+  el.querySelector('#verdicts').innerHTML = `<button data-verdict="" class="chip${state.verdict ? '' : ' on'}">All verdicts <em>${allVerdicts}</em></button>` +
     facets.verdictOrder.map((k) =>
       `<button data-verdict="${k}" class="chip v-chip v-${k}${state.verdict === k ? ' on' : ''}">${VERDICTS[k].label} <em>${facets.verdicts[k] || 0}</em></button>`).join('');
 }
